@@ -9,6 +9,10 @@ LINE = (
 def main():
     import os
 
+    # Gate: one sentence, 1-240 characters.
+    assert 1 <= len(LINE) <= 240
+    assert LINE.endswith(".") and LINE.count(". ") == 0
+
     try:
         path = "/output/entry.txt"
         with open(path, "w", encoding="utf-8") as f:
